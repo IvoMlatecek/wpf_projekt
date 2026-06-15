@@ -1,0 +1,110 @@
+<Window x:Class="tf2_database.Views.HomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TF2 Match Manager"
+        Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}">
+
+    <Grid>
+        <!-- Animated glow orb -->
+        <Canvas IsHitTestVisible="False">
+            <Ellipse x:Name="Orb" Width="800" Height="800"
+                     Canvas.Left="-100" Canvas.Top="-100">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#22CF6316" Offset="0"/>
+                        <GradientStop Color="Transparent" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                 From="0.3" To="1.0" Duration="0:0:3"/>
+                                <DoubleAnimation Storyboard.TargetProperty="Width"
+                                                 From="700" To="1000" Duration="0:0:4"/>
+                                <DoubleAnimation Storyboard.TargetProperty="Height"
+                                                 From="700" To="1000" Duration="0:0:4"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Ellipse.Triggers>
+            </Ellipse>
+        </Canvas>
+
+        <!-- Top bar -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Margin="0,16,24,0">
+            <Border x:Name="AdminBadge" Visibility="Collapsed"
+                    Background="{DynamicResource AccentBrush}"
+                    CornerRadius="3" Padding="10,5" Margin="0,0,12,0">
+                <TextBlock Text="● ADMIN" Foreground="White"
+                           FontWeight="Bold" FontSize="12"/>
+            </Border>
+            <Button x:Name="ThemeBtn" Content="☀ Light"
+                    Style="{DynamicResource TF2ButtonSecondary}"
+                    Click="ThemeBtn_Click"/>
+        </StackPanel>
+
+        <!-- Center content -->
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="480">
+
+            <TextBlock Text="TF2" FontSize="96" FontWeight="Black"
+                       Foreground="{DynamicResource AccentBrush}"
+                       FontFamily="Impact"
+                       HorizontalAlignment="Center"/>
+
+            <TextBlock Text="MATCH MANAGER"
+                       FontSize="22" FontWeight="Bold"
+                       Foreground="{DynamicResource TextBrush}"
+                       HorizontalAlignment="Center"
+                       Margin="0,-8,0,4"/>
+
+            <TextBlock Text="Competitive Database"
+                       FontSize="13"
+                       Foreground="{DynamicResource SubTextBrush}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,44"/>
+
+            <!-- Nav grid -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="52"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="52"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="52"/>
+                </Grid.RowDefinitions>
+
+                <Button Grid.Row="0" Grid.Column="0" Content="🏆  MATCHES"
+                        Style="{DynamicResource TF2Button}" FontSize="14"
+                        Click="Matches_Click"/>
+                <Button Grid.Row="0" Grid.Column="2" Content="🛡  TEAMS"
+                        Style="{DynamicResource TF2Button}" FontSize="14"
+                        Click="Teams_Click"/>
+                <Button Grid.Row="2" Grid.Column="0" Content="👤  PLAYERS"
+                        Style="{DynamicResource TF2Button}" FontSize="14"
+                        Click="Players_Click"/>
+                <Button Grid.Row="2" Grid.Column="2" Content="🎙  CASTERS"
+                        Style="{DynamicResource TF2Button}" FontSize="14"
+                        Click="Casters_Click"/>
+                <Button Grid.Row="4" Grid.ColumnSpan="3"
+                        x:Name="LoginBtn"
+                        Content="🔒  ADMIN LOGIN"
+                        Style="{DynamicResource TF2ButtonSecondary}" FontSize="14"
+                        Click="Login_Click"/>
+            </Grid>
+        </StackPanel>
+
+        <TextBlock Text="TF2 Match Manager v1.0"
+                   HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                   Margin="0,0,0,16"
+                   Foreground="{DynamicResource SubTextBrush}" FontSize="11"/>
+    </Grid>
+</Window>

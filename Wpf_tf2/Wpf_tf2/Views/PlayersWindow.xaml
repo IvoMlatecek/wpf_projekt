@@ -1,0 +1,97 @@
+<Window x:Class="tf2_database.Views.PlayersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Players"
+        Height="680" Width="1160"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}">
+
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="320"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- List -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="PLAYERS" Style="{DynamicResource SectionHeader}"/>
+            <ListView  Grid.Row="1"
+                       Style="{DynamicResource TF2ListView}"
+                       ItemContainerStyle="{DynamicResource TF2ListViewItem}"
+                       ItemsSource="{Binding Players}">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Username"  DisplayMemberBinding="{Binding Username}"  Width="150"/>
+                        <GridViewColumn Header="Real Name" DisplayMemberBinding="{Binding RealName}"  Width="140"/>
+                        <GridViewColumn Header="Country"   DisplayMemberBinding="{Binding Country}"   Width="100"/>
+                        <GridViewColumn Header="Team"      DisplayMemberBinding="{Binding TeamName}"  Width="140"/>
+                        <GridViewColumn Header="Role"      DisplayMemberBinding="{Binding Role}"      Width="100"/>
+                    </GridView>
+                </ListView.View>
+                <ListView.InputBindings>
+                    <MouseBinding MouseAction="LeftDoubleClick"
+                                  Command="{Binding SelectCommand}"
+                                  CommandParameter="{Binding SelectedItem,
+                                      RelativeSource={RelativeSource AncestorType=ListView}}"/>
+                </ListView.InputBindings>
+            </ListView>
+        </Grid>
+
+        <!-- Form -->
+        <Border Grid.Column="2" Background="{DynamicResource SurfaceBrush}"
+                CornerRadius="6" Padding="20">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="ADD / EDIT" Style="{DynamicResource SectionHeader}"/>
+
+                    <TextBlock Text="USERNAME" Style="{DynamicResource FieldLabel}"/>
+                    <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{DynamicResource TF2TextBox}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="REAL NAME" Style="{DynamicResource FieldLabel}"/>
+                    <TextBox Text="{Binding RealName, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{DynamicResource TF2TextBox}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="COUNTRY" Style="{DynamicResource FieldLabel}"/>
+                    <TextBox Text="{Binding Country, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{DynamicResource TF2TextBox}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="ROLE" Style="{DynamicResource FieldLabel}"/>
+                    <TextBox Text="{Binding Role, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{DynamicResource TF2TextBox}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="STEAM PROFILE URL" Style="{DynamicResource FieldLabel}"/>
+                    <TextBox Text="{Binding SteamProfile, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{DynamicResource TF2TextBox}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="TEAM" Style="{DynamicResource FieldLabel}"/>
+                    <ComboBox ItemsSource="{Binding Teams}"
+                              SelectedItem="{Binding SelectedTeam}"
+                              DisplayMemberPath="Name"
+                              Style="{DynamicResource TF2ComboBox}"
+                              Margin="0,0,0,20"/>
+
+                    <Button Content="➕  ADD NEW"
+                            Style="{DynamicResource TF2Button}"
+                            Command="{Binding AddCommand}"
+                            Margin="0,0,0,8"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"/>
+                    <Button Content="💾  SAVE"
+                            Style="{DynamicResource TF2Button}"
+                            Command="{Binding SaveCommand}"
+                            Margin="0,0,0,8"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"/>
+                    <Button Content="🗑  DELETE"
+                            Style="{DynamicResource TF2ButtonDanger}"
+                            Command="{Binding DeleteCommand}"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>

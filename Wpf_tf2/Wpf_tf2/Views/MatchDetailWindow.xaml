@@ -1,0 +1,175 @@
+<Window x:Class="tf2_database.Views.MatchDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Match Detail"
+        Height="860" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Score header -->
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}"
+                CornerRadius="6" Padding="24,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="{Binding Match.Team1Name}"
+                           FontSize="26" FontWeight="Bold"
+                           Foreground="{DynamicResource TextBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center" Margin="30,0">
+                    <TextBlock Text="{Binding Match.ScoreDisplay}"
+                               FontSize="52" FontWeight="Black"
+                               Foreground="{DynamicResource AccentBrush}"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding Match.DateDisplay}"
+                               Foreground="{DynamicResource SubTextBrush}"
+                               HorizontalAlignment="Center" FontSize="12"/>
+                    <TextBlock Text="{Binding Match.Tournament}"
+                               Foreground="{DynamicResource SubTextBrush}"
+                               HorizontalAlignment="Center" FontSize="12"/>
+                    <TextBlock Text="{Binding Match.Map, StringFormat='Map: {0}'}"
+                               Foreground="{DynamicResource SubTextBrush}"
+                               HorizontalAlignment="Center" FontSize="12"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="2"
+                           Text="{Binding Match.Team2Name}"
+                           FontSize="26" FontWeight="Bold"
+                           Foreground="{DynamicResource TextBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Body -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: video + player stats -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="340"/>
+                    <RowDefinition Height="16"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="MATCH VIDEO" Style="{DynamicResource SectionHeader}"/>
+
+                <Border Grid.Row="1" Background="#000000" CornerRadius="4">
+                    <WebBrowser x:Name="VideoBrowser"/>
+                </Border>
+
+                <TextBlock Grid.Row="3" Text="PLAYER STATS" Style="{DynamicResource SectionHeader}"/>
+
+                <ListView Grid.Row="4"
+                          Style="{DynamicResource TF2ListView}"
+                          ItemContainerStyle="{DynamicResource TF2ListViewItem}"
+                          ItemsSource="{Binding Players}">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Player" DisplayMemberBinding="{Binding PlayerUsername}" Width="180"/>
+                            <GridViewColumn Header="Team"   DisplayMemberBinding="{Binding TeamName}"       Width="160"/>
+                            <GridViewColumn Header="K/D/A"  DisplayMemberBinding="{Binding KDA}"            Width="100"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Grid>
+
+            <!-- Right: comments -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="COMMENTS" Style="{DynamicResource SectionHeader}"/>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Comments}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource SurfaceBrush}"
+                                        CornerRadius="4" Margin="0,0,0,8" Padding="12">
+                                    <StackPanel>
+                                        <Grid>
+                                            <TextBlock Text="{Binding AuthorName}"
+                                                       Foreground="{DynamicResource AccentBrush}"
+                                                       FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding DateDisplay}"
+                                                       Foreground="{DynamicResource SubTextBrush}"
+                                                       FontSize="10" HorizontalAlignment="Right"/>
+                                        </Grid>
+                                        <TextBlock Text="{Binding Content}"
+                                                   Foreground="{DynamicResource TextBrush}"
+                                                   TextWrapping="Wrap" Margin="0,4,0,6"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <Button Content="Edit" Padding="8,3" Margin="0,0,4,0"
+                                                    FontSize="11"
+                                                    Style="{DynamicResource TF2ButtonSecondary}"
+                                                    Command="{Binding DataContext.SelectCommentCommand,
+                                                        RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                            <Button Content="Delete" Padding="8,3"
+                                                    FontSize="11"
+                                                    Style="{DynamicResource TF2ButtonDanger}"
+                                                    Command="{Binding DataContext.DeleteCommentCommand,
+                                                        RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Add / edit comment -->
+                <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}"
+                        CornerRadius="4" Padding="12" Margin="0,10,0,0">
+                    <StackPanel>
+                        <TextBlock Text="NAME" Style="{DynamicResource FieldLabel}"/>
+                        <TextBox Text="{Binding NewAuthor, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{DynamicResource TF2TextBox}" Margin="0,0,0,8"/>
+
+                        <TextBlock Text="COMMENT" Style="{DynamicResource FieldLabel}"/>
+                        <TextBox Text="{Binding NewContent, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{DynamicResource TF2TextBox}"
+                                 AcceptsReturn="True" Height="64"
+                                 TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="POST"
+                                    Style="{DynamicResource TF2Button}"
+                                    Command="{Binding AddCommentCommand}"
+                                    Margin="0,0,8,0"/>
+                            <Button Content="SAVE EDIT"
+                                    Style="{DynamicResource TF2ButtonSecondary}"
+                                    Command="{Binding EditCommentCommand}"
+                                    Visibility="{Binding IsCommentSelected,
+                                        Converter={StaticResource BoolToVisibility}}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

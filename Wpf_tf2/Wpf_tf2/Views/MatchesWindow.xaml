@@ -1,0 +1,144 @@
+<Window x:Class="tf2_database.Views.MatchesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Matches"
+        Height="760" Width="1380"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}">
+
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="350"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: filter + list -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="MATCHES" Style="{DynamicResource SectionHeader}"/>
+
+            <!-- Filter bar -->
+            <Border Grid.Row="1" Background="{DynamicResource SurfaceBrush}"
+                    CornerRadius="4" Padding="12,8" Margin="0,0,0,12">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Show last" Foreground="{DynamicResource SubTextBrush}"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox ItemsSource="{Binding MonthOptions}"
+                              SelectedItem="{Binding FilterMonths}"
+                              Style="{DynamicResource TF2ComboBox}" Width="72"/>
+                    <TextBlock Text="months" Foreground="{DynamicResource SubTextBrush}"
+                               VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    <TextBlock Foreground="{DynamicResource AccentBrush}" FontWeight="Bold"
+                               VerticalAlignment="Center" Margin="16,0,0,0"
+                               Text="{Binding Matches.Count, StringFormat='({0} results)'}"/>
+                </StackPanel>
+            </Border>
+
+            <ListView Grid.Row="2"
+                      Style="{DynamicResource TF2ListView}"
+                      ItemContainerStyle="{DynamicResource TF2ListViewItem}"
+                      ItemsSource="{Binding Matches}">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Date"       DisplayMemberBinding="{Binding DateDisplay}"  Width="100"/>
+                        <GridViewColumn Header="Team 1"     DisplayMemberBinding="{Binding Team1Name}"    Width="140"/>
+                        <GridViewColumn Header="Score"      DisplayMemberBinding="{Binding ScoreDisplay}" Width="70"/>
+                        <GridViewColumn Header="Team 2"     DisplayMemberBinding="{Binding Team2Name}"    Width="140"/>
+                        <GridViewColumn Header="Map"        DisplayMemberBinding="{Binding Map}"          Width="110"/>
+                        <GridViewColumn Header="Tournament" DisplayMemberBinding="{Binding Tournament}"   Width="150"/>
+                        <GridViewColumn Header="Caster"     DisplayMemberBinding="{Binding CasterName}"   Width="110"/>
+                    </GridView>
+                </ListView.View>
+                <ListView.InputBindings>
+                    <MouseBinding MouseAction="LeftDoubleClick"
+                                  Command="{Binding OpenDetailCommand}"
+                                  CommandParameter="{Binding SelectedItem,
+                                      RelativeSource={RelativeSource AncestorType=ListView}}"/>
+                </ListView.InputBindings>
+            </ListView>
+        </Grid>
+
+        <!-- Right: form -->
+        <Border Grid.Column="2" Background="{DynamicResource SurfaceBrush}"
+                CornerRadius="6" Padding="20">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="ADD / EDIT" Style="{DynamicResource SectionHeader}"/>
+
+                    <TextBlock Text="TEAM 1" Style="{DynamicResource FieldLabel}"/>
+                    <ComboBox ItemsSource="{Binding Teams}" SelectedItem="{Binding Team1}"
+                              DisplayMemberPath="Name"
+                              Style="{DynamicResource TF2ComboBox}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="TEAM 2" Style="{DynamicResource FieldLabel}"/>
+                    <ComboBox ItemsSource="{Binding Teams}" SelectedItem="{Binding Team2}"
+                              DisplayMemberPath="Name"
+                              Style="{DynamicResource TF2ComboBox}" Margin="0,0,0,12"/>
+
+                    <!-- Scores -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="SCORE 1" Style="{DynamicResource FieldLabel}"/>
+                            <TextBox Text="{Binding Score1, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{DynamicResource TF2TextBox}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="SCORE 2" Style="{DynamicResource FieldLabel}"/>
+                            <TextBox Text="{Binding Score2, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{DynamicResource TF2TextBox}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="DATE" Style="{DynamicResource FieldLabel}"/>
+                    <DatePicker SelectedDate="{Binding MatchDate}"
+                                Style="{DynamicResource TF2DatePicker}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="MAP" Style="{DynamicResource FieldLabel}"/>
+                    <TextBox Text="{Binding Map, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{DynamicResource TF2TextBox}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="TOURNAMENT" Style="{DynamicResource FieldLabel}"/>
+                    <TextBox Text="{Binding Tournament, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{DynamicResource TF2TextBox}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="YOUTUBE URL" Style="{DynamicResource FieldLabel}"/>
+                    <TextBox Text="{Binding VideoUrl, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{DynamicResource TF2TextBox}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="CASTER" Style="{DynamicResource FieldLabel}"/>
+                    <ComboBox ItemsSource="{Binding Casters}" SelectedItem="{Binding Caster}"
+                              DisplayMemberPath="Name"
+                              Style="{DynamicResource TF2ComboBox}" Margin="0,0,0,20"/>
+
+                    <Button Content="➕  ADD NEW"
+                            Style="{DynamicResource TF2Button}"
+                            Command="{Binding AddCommand}"
+                            Margin="0,0,0,8"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"/>
+                    <Button Content="💾  SAVE"
+                            Style="{DynamicResource TF2Button}"
+                            Command="{Binding SaveCommand}"
+                            Margin="0,0,0,8"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"/>
+                    <Button Content="🗑  DELETE"
+                            Style="{DynamicResource TF2ButtonDanger}"
+                            Command="{Binding DeleteCommand}"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"/>
+
+                    <TextBlock Text="Double-click a row to open match detail + video"
+                               Foreground="{DynamicResource SubTextBrush}"
+                               FontSize="11" Margin="0,14,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>
